@@ -50,7 +50,6 @@
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    /* تضبيب كامل الصفحة عند انبثاق الاسم */
     body.boom-active .page-shell {
       filter: blur(14px) brightness(0.35);
       transform: scale(0.98);
@@ -141,7 +140,6 @@
       50% { transform: scale(1.45); opacity: 0.65; }
     }
 
-    /* نافذة الترمينال */
     .terminal-window {
       background: rgba(2, 6, 23, 0.95) !important;
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -228,7 +226,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* المؤشرات الوهمية العامة */
     .fake-cursor {
       position: fixed;
       top: 0;
@@ -256,7 +253,6 @@
       border: 1px solid rgba(56, 189, 248, 0.5);
     }
 
-    /* مؤشر وهمي خاص بكل مشروع */
     .project-cursor {
       position: absolute;
       top: 12px;
@@ -284,7 +280,6 @@
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    /* طبقة الانبثاق الكاملة بدون أي خانة */
     #boomOverlay {
       position: fixed;
       inset: 0;
@@ -372,9 +367,9 @@
       50% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
     }
 
-    /* لعبة Tic-Tac-Toe مضمّنة في مكان نهاية الصفحة */
+    /* لعبة Tic-Tac-Toe في الفوتر */
     .ttt-inline-card {
-      width: min(440px, 100%);
+      width: min(380px, 100%);
       margin: 0 auto;
       background: rgba(2, 6, 23, 0.92);
       border: 1px solid rgba(56, 189, 248, 0.42);
@@ -387,38 +382,44 @@
     .ttt-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
       direction: ltr;
       margin: 14px 0;
     }
 
     .ttt-cell {
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(11, 19, 36, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #e0f2fe;
-      font-family: "NerdFontBoom", "JetBrains Mono", monospace;
-      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 2rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .ttt-cell:hover:not(:disabled) {
-      transform: scale(1.04);
       border-color: #38bdf8;
-      background: rgba(14, 165, 233, 0.14);
+      transform: scale(1.03);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
     }
 
-    .ttt-cell.x-mark { color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.65); }
-    .ttt-cell.o-mark { color: #34d399; text-shadow: 0 0 14px rgba(52, 211, 153, 0.6); }
-    .ttt-cell.win-cell {
-      background: rgba(14, 165, 233, 0.28);
-      border-color: #7dd3fc;
+    .ttt-cell.x {
+      color: #38bdf8;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
+
+    .ttt-cell.o {
+      color: #facc15;
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    }
+
+    .ttt-cell.win {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
     }
 
     .copy-toast {
@@ -454,7 +455,6 @@
 
   <div id="copyToast" class="copy-toast">تم نسخ المعرف: Arabdev_216</div>
 
-  <!-- مشهد الانبثاق الكامل عند الوصول لآخر الصفحة -->
   <div id="boomOverlay" aria-hidden="true">
     <canvas id="boomCanvas"></canvas>
     <div class="shockwave"></div>
@@ -495,7 +495,6 @@
         </button>
       </section>
 
-      <!-- نافذة الترمينال: أين أعيش خبراتي -->
       <section id="terminalLab" class="terminal-window mb-5">
         <div class="terminal-header">
           <div class="d-flex align-items-center gap-3">
@@ -522,7 +521,6 @@
         </div>
       </section>
 
-      <!-- المشاريع -->
       <section id="projects" class="mb-5">
         <h2 id="projectsHeading" class="h4 text-info mb-4 fw-bold">المشاريع</h2>
         <div class="row g-4">
@@ -573,15 +571,15 @@
         <div class="ttt-inline-card text-start">
           <div class="d-flex align-items-center justify-content-between mb-2">
             <div>
-              <h2 id="tttTitle" class="h6 fw-bold text-info m-0">Arabdev_216 • Tic-Tac-Toe</h2>
-              <small id="tttStatus" class="text-light text-opacity-75">دورك: X (ضد الجهاز O)</small>
+              <h2 id="tttTitle" class="h6 fw-bold text-info m-0">Arabdev_216 • إكس أو (Tic-Tac-Toe)</h2>
+              <small id="tttStatus" class="text-light text-opacity-75">دور اللاعب: X</small>
             </div>
-            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">End Lab</span>
+            <button id="tttModeBtn" class="btn btn-outline-info btn-sm py-0 px-2">ضد البوت</button>
           </div>
           <div id="tttGrid" class="ttt-grid"></div>
           <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
-            <span id="tttScore" class="small text-info">X: 0 • O: 0 • تعادل: 0</span>
-            <button id="tttResetBtn" class="btn btn-info btn-sm text-dark fw-bold">جولة جديدة</button>
+            <span id="tttScore" class="small text-info">X: 0 • تعادل: 0 • O: 0</span>
+            <button id="tttResetBtn" class="btn btn-info btn-sm text-dark fw-bold">إعادة اللعب</button>
           </div>
         </div>
       </footer>
@@ -614,6 +612,55 @@
     let shards = [];
     let animId = null;
     let isArabic = true;
+
+    const i18n = {
+      ar: {
+        langBtn: 'English',
+        copyBtn: 'نسخ المعرف',
+        copyHero: `نسخ معرف الديسكورد: ${DISCORD_HANDLE}`,
+        toastCopy: `تم نسخ المعرف: ${DISCORD_HANDLE}`,
+        heroTitle: 'أهلاً، أنا Arabdev_216',
+        heroSub: 'أنا <strong>Arabdev_216</strong>، طالب ومطور شغوف بالتقنية أعيش في تونس. أعمل على تخصيص بيئات سطح المكتب والطرفيات، وبناء أدوات ويب وواجهات تفاعلية، وتجربة الأنظمة والعتاد المدمج بأدوات مجانية ومفتوحة المصدر تحافظ على البيانات.',
+        projectsHeading: 'المشاريع',
+        p1Desc: 'مجمّع بحث عربي مخصص وواجهة بروكسي بلغة Python منشورة عبر GitHub وVercel.',
+        p2Desc: 'تطبيق ساعة منشور على Uptodown Developers Console بتصميم عملي وسريع.',
+        p4Desc: 'واجهات حديثة بتأثيرات إضاءة وحركة سلسة.',
+        p5Desc: 'محركات جسيمات وانبثاق بصري في الوقت الفعلي.',
+        p6Desc: 'تخصيص Starship وWezTerm وYazi إلى جانب تجارب ESP32 وArduino وTermux.',
+        tttTitle: 'Arabdev_216 • إكس أو (Tic-Tac-Toe)',
+        tttModeBot: 'ضد البوت',
+        tttModePvp: 'لاعبان',
+        tttReset: 'إعادة اللعب',
+        tttTurn: (p) => `دور اللاعب: ${p}`,
+        tttWinX: 'الفائز: X ⚡',
+        tttWinO: 'الفائز: O ⚡',
+        tttDraw: 'تعادل!',
+        tttScore: (x, d, o) => `X: ${x} • تعادل: ${d} • O: ${o}`
+      },
+      en: {
+        langBtn: 'العربية',
+        copyBtn: 'Copy Handle',
+        copyHero: `Copy Discord Handle: ${DISCORD_HANDLE}`,
+        toastCopy: `Copied handle: ${DISCORD_HANDLE}`,
+        heroTitle: "Hi, I'm Arabdev_216",
+        heroSub: "I'm <strong>Arabdev_216</strong>, a student and tech builder living in Tunisia. I focus on desktop & terminal customization, web tools, interactive UIs, and Linux/embedded experiments using free, open-source workflows.",
+        projectsHeading: 'Projects',
+        p1Desc: 'Custom Arabic search aggregator and Python proxy interface deployed on GitHub and Vercel.',
+        p2Desc: 'Clock app published on Uptodown Developers Console with a clean, responsive layout.',
+        p4Desc: 'Modern interfaces with glow effects and smooth motion.',
+        p5Desc: 'Real-time particle engines and visual burst effects.',
+        p6Desc: 'Starship, WezTerm, and Yazi ricing alongside ESP32, Arduino, and Termux setups.',
+        tttTitle: 'Arabdev_216 • Tic-Tac-Toe',
+        tttModeBot: 'vs Bot',
+        tttModePvp: '2 Players',
+        tttReset: 'Play Again',
+        tttTurn: (p) => `Turn: ${p}`,
+        tttWinX: 'Winner: X ⚡',
+        tttWinO: 'Winner: O ⚡',
+        tttDraw: 'Draw!',
+        tttScore: (x, d, o) => `X: ${x} • Draw: ${d} • O: ${o}`
+      }
+    };
 
     const termViews = {
       location: {
@@ -675,6 +722,7 @@
     }
 
     async function copyDiscordHandle() {
+      const t = isArabic ? i18n.ar : i18n.en;
       try {
         await navigator.clipboard.writeText(DISCORD_HANDLE);
       } catch {
@@ -685,7 +733,7 @@
         document.execCommand('copy');
         document.body.removeChild(tmp);
       }
-      showToast(isArabic ? `تم نسخ المعرف: ${DISCORD_HANDLE}` : `Copied Discord handle: ${DISCORD_HANDLE}`);
+      showToast(t.toastCopy);
     }
 
     copyDiscordBtn.addEventListener('click', copyDiscordHandle);
@@ -875,55 +923,52 @@
       });
     });
 
-    langBtn.addEventListener('click', () => {
-      isArabic = !isArabic;
+    function applyLanguage() {
+      const t = isArabic ? i18n.ar : i18n.en;
       htmlRoot.lang = isArabic ? 'ar' : 'en';
       htmlRoot.dir = isArabic ? 'rtl' : 'ltr';
-      langBtn.textContent = isArabic ? 'English' : 'العربية';
-      copyDiscordBtn.textContent = isArabic ? 'نسخ المعرف' : 'Copy Handle';
-      copyDiscordHeroBtn.textContent = isArabic ? `نسخ معرف الديسكورد: ${DISCORD_HANDLE}` : `Copy Discord Handle: ${DISCORD_HANDLE}`;
-      document.getElementById('heroTitle').textContent = isArabic ? 'أهلاً، أنا Arabdev_216' : "Hi, I'm Arabdev_216";
-      document.getElementById('heroSub').innerHTML = isArabic
-        ? 'أنا <strong>Arabdev_216</strong>، طالب ومطور شغوف بالتقنية أعيش في تونس. أعمل على تخصيص بيئات سطح المكتب والطرفيات، وبناء أدوات ويب وواجهات تفاعلية، وتجربة الأنظمة والعتاد المدمج بأدوات مجانية ومفتوحة المصدر تحافظ على البيانات.'
-        : "I'm <strong>Arabdev_216</strong>, a student and tech builder living in Tunisia. I focus on desktop & terminal customization, web tools, interactive UIs, and Linux/embedded experiments using free, open-source workflows.";
-      document.getElementById('projectsHeading').textContent = isArabic ? 'المشاريع' : 'Projects';
-      document.getElementById('p1Desc').textContent = isArabic
-        ? 'مجمّع بحث عربي مخصص وواجهة بروكسي بلغة Python منشورة عبر GitHub وVercel.'
-        : 'Custom Arabic search aggregator and Python proxy interface deployed on GitHub and Vercel.';
-      document.getElementById('p2Desc').textContent = isArabic
-        ? 'تطبيق ساعة منشور على Uptodown Developers Console بتصميم عملي وسريع.'
-        : 'Clock app published on Uptodown Developers Console with a clean, responsive layout.';
-      document.getElementById('p4Desc').textContent = isArabic
-        ? 'واجهات حديثة بتأثيرات إضاءة وحركة سلسة.'
-        : 'Modern interfaces with glow effects and smooth motion.';
-      document.getElementById('p5Desc').textContent = isArabic
-        ? 'محركات جسيمات وانبثاق بصري في الوقت الفعلي.'
-        : 'Real-time particle engines and visual burst effects.';
-      document.getElementById('p6Desc').textContent = isArabic
-        ? 'تخصيص Starship وWezTerm وYazi إلى جانب تجارب ESP32 وArduino وTermux.'
-        : 'Starship, WezTerm, and Yazi ricing alongside ESP32, Arduino, and Termux setups.';
-      updateScoreText();
+      langBtn.textContent = t.langBtn;
+      copyDiscordBtn.textContent = t.copyBtn;
+      copyDiscordHeroBtn.textContent = t.copyHero;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSub').innerHTML = t.heroSub;
+      document.getElementById('projectsHeading').textContent = t.projectsHeading;
+      document.getElementById('p1Desc').textContent = t.p1Desc;
+      document.getElementById('p2Desc').textContent = t.p2Desc;
+      document.getElementById('p4Desc').textContent = t.p4Desc;
+      document.getElementById('p5Desc').textContent = t.p5Desc;
+      document.getElementById('p6Desc').textContent = t.p6Desc;
+      renderTicTacToe();
+    }
+
+    langBtn.addEventListener('click', () => {
+      isArabic = !isArabic;
+      applyLanguage();
     });
 
-    // لعبة Tic-Tac-Toe مضمّنة في الفوتر
+    // لعبة Tic-Tac-Toe
     const tttGrid = document.getElementById('tttGrid');
+    const tttTitle = document.getElementById('tttTitle');
     const tttStatus = document.getElementById('tttStatus');
     const tttScore = document.getElementById('tttScore');
     const tttResetBtn = document.getElementById('tttResetBtn');
+    const tttModeBtn = document.getElementById('tttModeBtn');
 
-    let board = Array(9).fill(null);
-    let gameOver = false;
-    let winningLine = [];
-    let scores = { X: 0, O: 0, D: 0 };
-
-    const winCombos = [
+    const WIN_LINES = [
       [0, 1, 2], [3, 4, 5], [6, 7, 8],
       [0, 3, 6], [1, 4, 7], [2, 5, 8],
       [0, 4, 8], [2, 4, 6]
     ];
 
+    let board = Array(9).fill(null);
+    let currentPlayer = 'X';
+    let gameOver = false;
+    let winningLine = [];
+    let vsBot = true;
+    let score = { X: 0, D: 0, O: 0 };
+
     function checkWinner(b) {
-      for (const line of winCombos) {
+      for (const line of WIN_LINES) {
         const [a, c, d] = line;
         if (b[a] && b[a] === b[c] && b[a] === b[d]) {
           return { winner: b[a], line };
@@ -933,95 +978,93 @@
       return null;
     }
 
-    function updateScoreText() {
-      tttScore.textContent = isArabic
-        ? `X: ${scores.X} • O: ${scores.O} • تعادل: ${scores.D}`
-        : `X: ${scores.X} • O: ${scores.O} • Draw: ${scores.D}`;
-    }
-
-    function renderBoard() {
-      tttGrid.innerHTML = '';
-      board.forEach((val, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ttt-cell';
-        if (val === 'X') btn.classList.add('x-mark');
-        if (val === 'O') btn.classList.add('o-mark');
-        if (winningLine.includes(idx)) btn.classList.add('win-cell');
-        btn.textContent = val || '';
-        btn.disabled = Boolean(val) || gameOver;
-        btn.addEventListener('click', () => handlePlayerMove(idx));
-        tttGrid.appendChild(btn);
-      });
-      updateScoreText();
-    }
-
-    function aiMove() {
-      if (gameOver) return;
-      const empty = board.map((v, i) => (v ? null : i)).filter(v => v !== null);
-      if (!empty.length) return;
-
+    function chooseBotMove(b) {
       for (const mark of ['O', 'X']) {
-        for (const i of empty) {
-          const copy = [...board];
-          copy[i] = mark;
-          const res = checkWinner(copy);
-          if (res && res.winner === mark) {
-            board[i] = 'O';
-            finishTurn();
-            return;
+        for (let i = 0; i < 9; i++) {
+          if (!b[i]) {
+            const copy = b.slice();
+            copy[i] = mark;
+            if (checkWinner(copy)?.winner === mark) return i;
           }
         }
       }
-
-      const pick = board[4] === null ? 4 : empty[Math.floor(Math.random() * empty.length)];
-      board[pick] = 'O';
-      finishTurn();
+      if (!b[4]) return 4;
+      const corners = [0, 2, 6, 8].filter(i => !b[i]);
+      if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
+      const empty = b.map((v, i) => (v ? null : i)).filter(v => v !== null);
+      return empty[Math.floor(Math.random() * empty.length)];
     }
 
-    function finishTurn() {
+    function applyMove(index) {
+      if (board[index] || gameOver) return;
+      board[index] = currentPlayer;
       const res = checkWinner(board);
       if (res) {
         gameOver = true;
         winningLine = res.line;
-        if (res.winner === 'X') {
-          scores.X++;
-          tttStatus.textContent = isArabic ? 'فزت! (X)' : 'You win! (X)';
-        } else if (res.winner === 'O') {
-          scores.O++;
-          tttStatus.textContent = isArabic ? 'فاز الجهاز (O)' : 'AI wins (O)';
-        } else {
-          scores.D++;
-          tttStatus.textContent = isArabic ? 'تعادل!' : 'Draw!';
-        }
+        if (res.winner === 'X') score.X++;
+        else if (res.winner === 'O') score.O++;
+        else score.D++;
       } else {
-        tttStatus.textContent = isArabic ? 'دورك: X (ضد الجهاز O)' : 'Your turn: X (vs AI O)';
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
       }
-      renderBoard();
-    }
+      renderTicTacToe();
 
-    function handlePlayerMove(idx) {
-      if (board[idx] || gameOver) return;
-      board[idx] = 'X';
-      const res = checkWinner(board);
-      if (res) {
-        finishTurn();
-        return;
+      if (vsBot && !gameOver && currentPlayer === 'O') {
+        setTimeout(() => {
+          if (gameOver || currentPlayer !== 'O') return;
+          const botIdx = chooseBotMove(board);
+          if (botIdx !== undefined) applyMove(botIdx);
+        }, 260);
       }
-      tttStatus.textContent = isArabic ? 'يفكر الجهاز...' : 'AI thinking...';
-      renderBoard();
-      setTimeout(aiMove, 260);
     }
 
     function resetBoard() {
       board = Array(9).fill(null);
+      currentPlayer = 'X';
       gameOver = false;
       winningLine = [];
-      tttStatus.textContent = isArabic ? 'دورك: X (ضد الجهاز O)' : 'Your turn: X (vs AI O)';
-      renderBoard();
+      renderTicTacToe();
+    }
+
+    function renderTicTacToe() {
+      const t = isArabic ? i18n.ar : i18n.en;
+      tttGrid.innerHTML = '';
+      board.forEach((cell, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ttt-cell';
+        if (cell === 'X') btn.classList.add('x');
+        if (cell === 'O') btn.classList.add('o');
+        if (winningLine.includes(i)) btn.classList.add('win');
+        btn.textContent = cell || '';
+        btn.disabled = Boolean(cell) || gameOver || (vsBot && currentPlayer === 'O');
+        btn.addEventListener('click', () => applyMove(i));
+        tttGrid.appendChild(btn);
+      });
+
+      tttTitle.textContent = t.tttTitle;
+      tttModeBtn.textContent = vsBot ? t.tttModeBot : t.tttModePvp;
+      tttResetBtn.textContent = t.tttReset;
+      tttScore.textContent = t.tttScore(score.X, score.D, score.O);
+
+      const res = checkWinner(board);
+      if (res?.winner === 'X') {
+        tttStatus.textContent = t.tttWinX;
+      } else if (res?.winner === 'O') {
+        tttStatus.textContent = t.tttWinO;
+      } else if (res?.winner === 'D') {
+        tttStatus.textContent = t.tttDraw;
+      } else {
+        tttStatus.textContent = t.tttTurn(currentPlayer);
+      }
     }
 
     tttResetBtn.addEventListener('click', resetBoard);
+    tttModeBtn.addEventListener('click', () => {
+      vsBot = !vsBot;
+      resetBoard();
+    });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', resizeCanvases);
@@ -1030,7 +1073,7 @@
     initBgParticles();
     drawBg();
     renderTerminal(currentTermKey);
-    resetBoard();
+    applyLanguage();
     moveFakeCursors();
     moveProjectCursors();
     setInterval(moveFakeCursors, 2200);
