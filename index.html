@@ -454,7 +454,7 @@
       let boomTimer = null;
       let boomAnim = null;
 
-      let spawnState = "idle"; // idle | running | done
+      let spawnState = "idle";
       let spawnTimers = [];
 
       const i18n = {
@@ -463,7 +463,7 @@
         required: () =>
           isEN ? "Please enter both your name and message." : "يرجى إدخال الاسم والرسالة معاً.",
         sent: () =>
-          isEN ? "Sent! Your message reached Formspree." : "تم الإرسال! وصلت رسالتك إلى Formspree.",
+          isEN ? "Your message reached Arabdev_216" : "وصلت رسالتك إلى Arabdev_216",
         serverErr: (msg) =>
           msg || (isEN ? "Could not send message. Try again." : "تعذّر إرسال الرسالة، حاول مرة أخرى."),
         netErr: () =>
